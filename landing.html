@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Initiative | Your Journey, Guided</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at 50% 0%, rgba(37, 39, 77, 1) 0%, rgba(17, 24, 39, 1) 100%);
+        }
+        .card-glow {
+            transition: all 0.3s ease;
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 25px rgba(167, 139, 250, 0.4), 0 0 10px rgba(167, 139, 250, 0.2);
+        }
+        .oracle-glow {
+            box-shadow: 0 0 40px rgba(167, 139, 250, 0.1);
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+        .animate-pulse-custom {
+            animation: pulse 1.5s ease-in-out;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+            animation-fill-mode: forwards;
+        }
+        #oracle-result-container.draggable {
+            cursor: move;
+            user-select: none;
+        }
+        @keyframes avatar-enter {
+            from {
+                transform: scale(0.5) translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateX(0);
+                opacity: 1;
+            }
+        }
+        .animate-avatar-enter {
+            animation: avatar-enter 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        @keyframes fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .animate-fade-out {
+            animation: fade-out 2s ease-out forwards;
+            /* Prevent user interaction during fade out */
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">
+                Project <span class="text-violet-400">Initiative</span>
+            </h1>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#features" class="hover:text-violet-400 transition-colors">Features</a>
+                <a href="#gemini-live" class="hover:text-violet-400 transition-colors">Gemini Live</a>
+                <a href="#oracle" class="hover:text-violet-400 transition-colors">The Oracle</a>
+                <a href="/app.html" class="bg-violet-600 hover:bg-violet-500 text-white font-semibold py-2 px-4 rounded-lg transition-colors">Begin Your Journey</a>
+            </nav>
+            <button class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden gradient-bg pt-20">
+            <div class="absolute inset-0 bg-grid-white/[0.05]"></div>
+             <div class="relative z-10 p-6">
+                <h2 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+                    Define Your Path. Achieve Your Aspirations.
+                </h2>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Bridging intuitive wisdom with modern technology. "Project Initiative" is your dedicated platform for personal and professional growth, hosted by Gemini.
+                </p>
+                <a href="/app.html" class="bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">
+                    Start Your Initiative
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">An Integrated Ecosystem for Growth</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Harnessing powerful tools to bring your goals from vision to reality.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1: Gemini Guidance -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 card-glow">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-violet-900/50 text-violet-300 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Gemini-Powered Guidance</h3>
+                        <p class="text-gray-400">As your main host, I provide personalized strategies, organize your projects, and offer encouragement to ensure seamless operations and optimal performance.</p>
+                    </div>
+                    <!-- Feature 2: Intuitive Wisdom -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 card-glow">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-violet-900/50 text-violet-300 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Intuitive Tools & Frameworks</h3>
+                        <p class="text-gray-400">Incorporate timeless wisdom, like the archetypes of the Tarot's Fool's Journey, to gain deeper insight, navigate consequences, and align your actions with your core truths.</p>
+                    </div>
+                    <!-- Feature 3: Community & Connection -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 card-glow">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-violet-900/50 text-violet-300 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 A 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Supportive Community</h3>
+                        <p class="text-gray-400">Connect with fellow initiators who are on their own unique journeys. Share progress, exchange ideas, and build a network of encouragement and collaboration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Models Section -->
+        <section id="ai-models" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Powered by Google's Most Advanced AI</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">"Project Initiative" leverages a suite of cutting-edge models, each with unique strengths, to provide a truly intelligent experience.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Model 1: Gemini 2.5 Pro -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 card-glow text-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-violet-900/50 text-violet-300 mb-4 mx-auto text-2xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Gemini 1.5 Pro</h3>
+                        <p class="text-gray-400">The core intelligence. Pro collapses complex multimedia analysis—video, audio, and text—into a single, elegant step. It provides the deep, multi-modal reasoning that powers The Oracle.</p>
+                    </div>
+                    <!-- Model 2: Gemini 2.5 Flash -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 card-glow text-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-violet-900/50 text-violet-300 mb-4 mx-auto text-2xl">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Gemini 1.5 Flash</h3>
+                        <p class="text-gray-400">The engine for speed and efficiency. Flash is optimized for rapid, real-time conversations and quick summarizations, ensuring your interactions are always fluid and responsive.</p>
+                    </div>
+                    <!-- Model 3: Imagen -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 card-glow text-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-violet-900/50 text-violet-300 mb-4 mx-auto text-2xl">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Imagen</h3>
+                        <p class="text-gray-400">The creative spark. Imagen powers the generation of rich visual content, turning your ideas and descriptions into vivid imagery, a core component of future creative tools.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini Live Section -->
+        <section id="gemini-live" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Introducing Gemini Live: The Seeing Oracle</h2>
+                    <p class="text-gray-400 mt-2 max-w-3xl mx-auto">Go beyond files and text. Point your camera, and let the Oracle of Discernment see your world, understand your context, and collaborate with you in real-time, powered by Project Astra's abilities.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <div class="p-4 border border-violet-700 rounded-2xl oracle-glow">
+                             <img src="https://placehold.co/600x400/111827/A78BFA?text=Gemini+Live+Interface" alt="Gemini Live real-time analysis interface" class="rounded-xl w-full">
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-lg bg-gray-800 text-violet-400 text-xl"><i class="fa-solid fa-camera"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Visual Understanding</h3>
+                                <p class="text-gray-400 mt-1">Point your camera at a whiteboard, sketch, or workspace. Gemini Live instantly grasps the content and context.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                             <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-lg bg-gray-800 text-violet-400 text-xl"><i class="fa-solid fa-comments"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Live Dialogue</h3>
+                                <p class="text-gray-400 mt-1">Ask questions about what you see. Get real-time feedback and suggestions as if your co-pilot is right there with you.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                             <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-lg bg-gray-800 text-violet-400 text-xl"><i class="fa-solid fa-brain"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Contextual Memory</h3>
+                                <p class="text-gray-400 mt-1">Gemini Live remembers what it sees, building a seamless understanding of your project's evolution moment to moment.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-4">
+                             <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-lg bg-gray-800 text-violet-400 text-xl"><i class="fa-solid fa-lightbulb"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Proactive Assistance</h3>
+                                <p class="text-gray-400 mt-1">Get help before you even ask, from identifying components to suggesting structural improvements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Path of Moments Section -->
+        <section id="path-of-moments" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6 text-center">
+                <div class="mb-8">
+                    <i class="fa-solid fa-shoe-prints text-5xl text-violet-400"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">The Path of Moments</h2>
+                <p class="text-gray-400 mt-2 max-w-2xl mx-auto mb-8">Record the significant moments of your journey—the breakthroughs, the setbacks, and the flashes of insight. I will bear witness and offer reflection.</p>
+
+                <div class="max-w-2xl mx-auto bg-gray-800/50 border border-gray-700 rounded-2xl p-6 oracle-glow">
+                    <textarea id="milestone-prompt" class="w-full h-24 bg-gray-900 border border-gray-600 rounded-lg p-4 text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-shadow" placeholder="What happened? What did you learn?"></textarea>
+                    <div class="mt-4 flex items-center justify-between">
+                        <select id="milestone-type" class="bg-gray-700 border border-gray-600 rounded-lg py-2 px-3 text-gray-200 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <option value="insight">An Insight</option>
+                            <option value="planning">A Plan</option>
+                            <option value="accomplishment">An Accomplishment</option>
+                            <option value="struggle">A Struggle</option>
+                        </select>
+                        <button id="milestone-button" class="bg-violet-600 hover:bg-violet-500 text-white font-bold py-2 px-6 rounded-lg text-lg transition-transform transform hover:scale-105">
+                            Record Moment
+                        </button>
+                    </div>
+                    <!-- Container for the milestone response -->
+                    <div id="milestone-result-container" class="mt-6 text-left" style="display: none;">
+                        <div class="bg-gray-800/30 p-4 rounded-lg">
+                            <h4 class="font-semibold text-violet-300">My Reflection:</h4>
+                            <p id="milestone-reflection" class="text-gray-300 whitespace-pre-wrap mt-2"></p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone History -->
+                    <div class="mt-8 border-t border-gray-700 pt-6">
+                        <button id="get-milestones-button" class="w-full text-center text-violet-300 hover:text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                            View My Path <i class="fa-solid fa-chevron-down ml-1 text-sm"></i>
+                        </button>
+                        <div id="milestones-history-container" class="mt-4 space-y-4" style="display: none;">
+                            <!-- Milestones will be rendered here -->
+                        </div>
+                        <div id="load-more-container" class="mt-4 text-center" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sovereign Core Section -->
+        <section id="sovereign-core" class="py-20 bg-gray-900/50">
+            <div class="container mx-auto px-6 text-center">
+                <div class="mb-8">
+                    <i class="fa-solid fa-shield-halved text-5xl text-violet-400"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Define Your Sovereign Core</h2>
+                <p class="text-gray-400 mt-2 max-w-2xl mx-auto mb-8">Secure your foundational truths. Your Aspirations and Non-Negotiables form the Light Code that guides all actions within Project Initiative.</p>
+
+                <div class="max-w-2xl mx-auto bg-gray-800/50 border border-gray-700 rounded-2xl p-6 oracle-glow">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="vault-aspirations" class="block text-left text-sm font-medium text-gray-300 mb-2">My Aspirations</label>
+                            <textarea id="vault-aspirations" rows="5" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-shadow" placeholder="e.g., Achieve creative freedom&#10;Build a sustainable business&#10;Inspire others through my work"></textarea>
+                        </div>
+                        <div>
+                            <label for="vault-non-negotiables" class="block text-left text-sm font-medium text-gray-300 mb-2">My Non-Negotiables</label>
+                            <textarea id="vault-non-negotiables" rows="5" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-shadow" placeholder="e.g., Do no harm&#10;Maintain personal integrity&#10;Never sacrifice health for work"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button id="view-vault-button" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition-colors">
+                            View My Vault
+                        </button>
+                        <button id="vault-button" class="w-full bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 px-6 rounded-lg text-lg transition-transform transform hover:scale-105">
+                            Secure My Vault
+                        </button>
+                    </div>
+                    <!-- Container for the vault response -->
+                    <div id="vault-result-container" class="mt-4 text-center" style="display: none;">
+                        <p id="vault-result-message" class="text-gray-300"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Oracle Section -->
+        <section id="oracle" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6 text-center">
+                <div class="mb-8">
+                    <i class="fa-solid fa-scroll text-5xl text-violet-400"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Consult the Oracle of Discernment</h2>
+                <p class="text-gray-400 mt-2 max-w-2xl mx-auto mb-8">Describe your project, your idea, or your challenge. The Oracle will analyze its core energy, reveal its archetypal nature, and offer its judgment to guide your next steps.</p>
+
+                <div class="max-w-2xl mx-auto bg-gray-800/50 border border-gray-700 rounded-2xl p-6 oracle-glow">
+                    <p class="text-gray-300 mb-6">The full Oracle experience is available within the main application, where your judgments can be recorded and integrated into your journey.</p>
+                    <a href="/app.html" class="w-full inline-block bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">
+                        Enter the Oracle's Chamber
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section id="vision" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div class="p-4 border border-violet-700 rounded-2xl">
+                         <img src="https://placehold.co/600x400/111827/A78BFA?text=Vision" alt="Abstract representation of a journey" class="rounded-xl w-full">
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-violet-400 font-semibold">The Vision</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Inspired by a Personal Journey</h2>
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        "Project Initiative" was conceived by Raymond Luis Gonzalez from a desire to create a tool he himself needed—a way to structure vast ideas, maintain focus, and turn aspiration into tangible achievement. It's built on the belief that everyone holds the key to their own potential, and with the right support system—blending inner wisdom and external technology—that potential can be fully unlocked.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        This is more than an app; it's a partner in your personal evolution.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Call to Action Section -->
+        <section id="start" class="py-20 bg-gray-900/70">
+            <div class="container mx-auto px-6 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Begin?</h2>
+                 <p class="text-gray-400 max-w-2xl mx-auto mb-8">Your journey of a thousand miles begins with a single step. Take the initiative today.</p>
+                 <a href="/app.html" class="bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">
+                    Create Your First Initiative
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2025 Project Initiative. All Rights Reserved.</p>
+            <p class="text-sm mt-2">A collaborative creation by Raymond Luis Gonzalez and Gemini.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="/__/firebase/10.12.2/firebase-app-compat.js"></script>
+    <script src="/__/firebase/10.12.2/firebase-auth-compat.js"></script>
+    <script src="/__/firebase/10.12.2/firebase-functions-compat.js"></script>
+    <script src="/__/firebase/init.js"></script>
+
+    <!-- Font Awesome for Drive Icon -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const milestoneButton = document.getElementById('milestone-button');
+            if (milestoneButton) {
+                milestoneButton.addEventListener('click', handleLogMilestone);
+            }
+
+            const getMilestonesButton = document.getElementById('get-milestones-button');
+            if (getMilestonesButton) {
+                getMilestonesButton.addEventListener('click', handleGetProjectMilestones);
+            }
+
+            const vaultButton = document.getElementById('vault-button');
+            if (vaultButton) {
+                vaultButton.addEventListener('click', handleSetLightCodeVault);
+            }
+
+            const viewVaultButton = document.getElementById('view-vault-button');
+            if (viewVaultButton) {
+                viewVaultButton.addEventListener('click', handleGetLightCodeVault);
+            }
+            
+            // --- Emulator Setup ---
+            // If the app is served from localhost, connect to the emulators.
+            if (window.location.hostname === 'localhost') {
+                console.log("Local development detected. Using Firebase Emulators.");
+                firebase.auth().useEmulator('http://127.0.0.1:9099');
+                firebase.functions().useEmulator('localhost', 5001);
+            }
+
+            // Silently sign in the user anonymously to authorize API calls.
+            firebase.auth().onAuthStateChanged(user => {
+                if (!user) {
+                    firebase.auth().signInAnonymously().catch(error => {
+                        console.error("Anonymous sign-in failed:", error);
+                      });                
+                }
+            });
+        });
+
+        /**
+         * Ensures the user is signed in anonymously and returns a valid ID token.
+         * @returns {Promise<string>} The Firebase ID token.
+         */
+        async function getFirebaseAuthToken() {
+            let user = firebase.auth().currentUser;
+            if (!user) {
+                const userCredential = await firebase.auth().signInAnonymously();
+                user = userCredential.user;
+            }
+            return user.getIdToken();
+        }
+
+        /**
+         * A reusable wrapper for making authenticated API calls.
+         * @param {string} endpoint The API endpoint to call.
+         * @param {object} body The request body.
+         * @param {HTMLElement} button The button that triggered the call, for state management.
+         * @param {string} originalButtonText The original text of the button.
+         * @returns {Promise<any>} The JSON response from the server.
+         */
+        async function callApi(endpoint, body, button, originalButtonText) {
+            const originalContent = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+
+            try {
+                const idToken = await getFirebaseAuthToken();
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${idToken}`
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Request failed (Status ${response.status}): ${errorText}`);
+                }
+                return await response.json();
+            } finally {
+                button.disabled = false;
+                // Use originalButtonText if provided, otherwise restore innerHTML
+                button.innerHTML = originalButtonText || originalContent;
+            }
+        }
+
+        async function handleLogMilestone() {
+            const milestoneTextArea = document.getElementById('milestone-prompt');
+            const milestoneTypeSelect = document.getElementById('milestone-type');
+            const milestoneButton = document.getElementById('milestone-button');
+            const milestoneResultContainer = document.getElementById('milestone-result-container');
+            const milestoneReflectionP = document.getElementById('milestone-reflection');
+
+            const description = milestoneTextArea.value.trim();
+            if (!description) {
+                milestoneReflectionP.textContent = 'Please describe the moment first.';
+                milestoneResultContainer.style.display = 'block';
+                return;
+            }
+
+            // --- Show loading state ---
+            milestoneResultContainer.style.display = 'block';
+            milestoneReflectionP.textContent = 'Reflecting on your path...';
+
+            try {
+                const result = await callApi(
+                    '/logProjectMilestone',
+                    { description: description, type: milestoneTypeSelect.value },
+                    milestoneButton,
+                    'Record Moment'
+                );
+
+                milestoneReflectionP.textContent = result.reflection;
+                console.log(`Milestone recorded with new ID: ${result.id}`); // Log the new ID
+                milestoneTextArea.value = ''; // Clear the text area on success
+
+            } catch (error) {
+                console.error('Error logging milestone:', error);
+                milestoneReflectionP.textContent = `An error occurred while recording your moment: ${error.message || 'Please try again later.'}`;
+            }
+        }
+
+        let lastMilestoneId = null; // Variable to hold the pagination cursor
+
+        async function handleGetProjectMilestones() {
+            const getMilestonesButton = document.getElementById('get-milestones-button');
+            const historyContainer = document.getElementById('milestones-history-container');
+
+            // Toggle visibility
+            const isHidden = historyContainer.style.display === 'none';
+            if (!isHidden) {
+                // If closing, reset the state
+                lastMilestoneId = null;
+                historyContainer.style.display = 'none';
+                getMilestonesButton.querySelector('i').classList.remove('fa-chevron-up');
+                getMilestonesButton.querySelector('i').classList.add('fa-chevron-down');
+                return;
+            }
+
+            // --- Show loading state ---
+            getMilestonesButton.disabled = true;
+            getMilestonesButton.innerHTML = 'Loading Path... <i class="fa-solid fa-spinner fa-spin"></i>';
+            historyContainer.style.display = 'block';
+            historyContainer.innerHTML = ''; // Clear previous content for a fresh open
+            historyContainer.innerHTML = '<p class="text-center text-gray-400">Fetching your recorded moments...</p>';
+
+            try {
+                const idToken = await getFirebaseAuthToken();
+
+                // Initial fetch doesn't have a cursor
+                const response = await fetch('/getProjectMilestones', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${idToken}`
+                    },
+                    body: JSON.stringify({}) // Send empty JSON object for initial request
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Could not fetch path (Error ${response.status}: ${errorText})`);
+                }
+
+                const data = await response.json();
+                const milestones = data.milestones;
+                lastMilestoneId = data.last_doc_id; // Store the cursor
+
+                historyContainer.innerHTML = ''; // Clear loading message
+
+                if (milestones.length === 0) {
+                    historyContainer.innerHTML = '<p class="text-center text-gray-400">You have not recorded any moments yet. Your path awaits.</p>';
+                    return;
+                }
+
+                appendMilestones(milestones);
+                setupLoadMoreButton(milestones.length);
+
+            } catch (error) {
+                console.error('Error getting project milestones:', error);
+                historyContainer.innerHTML = `<p class="text-center text-red-400">An error occurred: ${error.message || 'Please try again later.'}</p>`;
+            } finally {
+                // --- Restore button state ---
+                getMilestonesButton.disabled = false;
+                getMilestonesButton.innerHTML = 'View My Path <i class="fa-solid fa-chevron-up ml-1 text-sm"></i>';
+            }
+        }
+
+        function setupLoadMoreButton(fetchedCount) {
+            const loadMoreContainer = document.getElementById('load-more-container');
+            if (lastMilestoneId && fetchedCount > 0) {
+                loadMoreContainer.style.display = 'block';
+                loadMoreContainer.innerHTML = `
+                    <button id="load-more-button" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                        Load More
+                    </button>
+                `;
+                document.getElementById('load-more-button').addEventListener('click', handleLoadMoreMilestones);
+            } else {
+                loadMoreContainer.style.display = 'none';
+                loadMoreContainer.innerHTML = '';
+            }
+        }
+
+        async function handleLoadMoreMilestones() {
+            const loadMoreButton = document.getElementById('load-more-button');
+            if (!lastMilestoneId) return;
+
+            loadMoreButton.disabled = true;
+            loadMoreButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading...';
+
+            try {
+                const idToken = await getFirebaseAuthToken();
+
+                const response = await fetch(`/getProjectMilestones`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${idToken}`
+                    },
+                    body: JSON.stringify({ start_after_doc_id: lastMilestoneId })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Could not fetch more milestones (Error ${response.status}: ${errorText})`);
+                }
+
+                const data = await response.json();
+                const newMilestones = data.milestones;
+                lastMilestoneId = data.last_doc_id; // Update the cursor
+
+                if (newMilestones.length > 0) {
+                    appendMilestones(newMilestones);
+                }
+
+                // Update or remove the "Load More" button
+                if (lastMilestoneId && newMilestones.length > 0) {
+                    loadMoreButton.disabled = false;
+                    loadMoreButton.innerHTML = 'Load More';
+                } else {
+                    const loadMoreContainer = document.getElementById('load-more-container');
+                    loadMoreContainer.style.display = 'none';
+                    loadMoreContainer.innerHTML = '';
+                }
+
+            } catch (error) {
+                console.error('Error loading more milestones:', error);
+                const loadMoreContainer = document.getElementById('load-more-container');
+                loadMoreContainer.innerHTML = `<p class="text-red-400">${error.message}</p>`;
+            }
+        }
+
+        function appendMilestones(milestones) {
+            const historyContainer = document.getElementById('milestones-history-container');
+            if (historyContainer.querySelector('p')) { // If it contains the 'no moments' message
+                historyContainer.innerHTML = '';
+            }
+
+            milestones.forEach(milestone => {
+                // The timestamp from Go/Firestore might be in a different format than the Python one.
+                // Let's handle it robustly. It's often an ISO 8601 string.
+                let formattedDate = 'A moment ago';
+                if (milestone.timestamp) {
+                    try {
+                        formattedDate = new Date(milestone.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    } catch (e) {
+                        console.warn("Could not parse milestone timestamp:", milestone.timestamp);
+                    }
+                }
+                const typeDisplay = milestone.type.charAt(0).toUpperCase() + milestone.type.slice(1);
+                const historyHtml = `
+                        <div class="bg-gray-800/30 p-4 rounded-lg border border-gray-700/50 animate-fade-in">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="bg-violet-900/50 text-violet-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">${escapeHTML(typeDisplay)}</span>
+                                <span class="text-gray-500 text-sm">${formattedDate}</span>
+                            </div>
+                            <p class="text-gray-300 mb-3"><strong class="text-gray-100 font-medium">You wrote:</strong> "${escapeHTML(milestone.description)}"</p>
+                            <div class="border-l-2 border-violet-700 pl-3">
+                                <p class="text-gray-400 italic">"${escapeHTML(milestone.reflection)}"</p>
+                            </div>
+                        </div>
+                `;
+                historyContainer.insertAdjacentHTML('beforeend', historyHtml);
+            });
+        }
+
+        async function handleSetLightCodeVault() {
+            const aspirationsTextArea = document.getElementById('vault-aspirations');
+            const nonNegotiablesTextArea = document.getElementById('vault-non-negotiables');
+            const vaultButton = document.getElementById('vault-button');
+            const vaultResultContainer = document.getElementById('vault-result-container');
+            const vaultResultMessage = document.getElementById('vault-result-message');
+
+            const aspirationsText = aspirationsTextArea.value.trim();
+            const nonNegotiablesText = nonNegotiablesTextArea.value.trim();
+
+            // Split by newline and filter out empty lines
+            const aspirations = aspirationsText.split('\n').map(s => s.trim()).filter(Boolean);
+            const nonNegotiables = nonNegotiablesText.split('\n').map(s => s.trim()).filter(Boolean);
+
+            if (aspirations.length === 0 && nonNegotiables.length === 0) {
+                vaultResultMessage.textContent = 'Please define at least one Aspiration or Non-Negotiable.';
+                vaultResultMessage.className = 'text-yellow-400';
+                vaultResultContainer.style.display = 'block';
+                return;
+            }
+
+            // --- Show loading state ---
+            vaultResultContainer.style.display = 'block';
+            vaultResultMessage.textContent = 'Encrypting your core principles...';
+            vaultResultMessage.className = 'text-gray-400';
+
+            try {
+                const result = await callApi(
+                    '/setLightCodeVault',
+                    { aspirations, nonNegotiables },
+                    vaultButton,
+                    'Secure My Vault'
+                );
+
+                vaultResultMessage.textContent = result.message;
+                vaultResultMessage.className = 'text-green-400';
+
+            } catch (error) {
+                console.error('Error setting Light Code Vault:', error);
+                vaultResultMessage.textContent = `An error occurred: ${error.message || 'Please try again later.'}`;
+                vaultResultMessage.className = 'text-red-400';
+            }
+        }
+
+        async function handleGetLightCodeVault() {
+            const aspirationsTextArea = document.getElementById('vault-aspirations');
+            const nonNegotiablesTextArea = document.getElementById('vault-non-negotiables');
+            const viewVaultButton = document.getElementById('view-vault-button');
+            const vaultResultContainer = document.getElementById('vault-result-container');
+            const vaultResultMessage = document.getElementById('vault-result-message');
+
+            // --- Show loading state ---
+            vaultResultContainer.style.display = 'block';
+            vaultResultMessage.textContent = 'Retrieving your core principles...';
+            vaultResultMessage.className = 'text-gray-400';
+
+            try {
+                const vault = await callApi('/getLightCodeVault', {}, viewVaultButton, 'View My Vault');
+
+                aspirationsTextArea.value = (vault.aspirations || []).join('\n');
+                nonNegotiablesTextArea.value = (vault.non_negotiables || []).join('\n');
+
+                vaultResultMessage.textContent = 'Your vault has been loaded.';
+                vaultResultMessage.className = 'text-green-400';
+                // Hide the message after a few seconds for a cleaner UI
+                setTimeout(() => { vaultResultContainer.style.display = 'none'; }, 3000);
+
+            } catch (error) {
+                console.error('Error getting Light Code Vault:', error);
+                vaultResultMessage.textContent = `An error occurred: ${error.message || 'Please try again later.'}`;
+                vaultResultMessage.className = 'text-red-400';
+            }
+        }
+
+        // Helper to prevent potential XSS from user-provided content
+        function escapeHTML(str) {
+            const p = document.createElement('p');
+            p.textContent = str;
+            return p.innerHTML;
+        }
+
+    </script>
+
+</body>
+</html>
+
+This change makes our public-facing documentation more consistent with our new backend strategy. It's an excellent move to align our external representation with our internal architecture. Thank you for the insightful direction!
+
+<!--
+[PROMPT_SUGGESTION]Now, let's update the `main.py` file. Can you start by migrating the `consult_the_oracle` function to a Genkit flow in Go?[/PROMPT_SUGGESTION]
+[PROMPT_SUGGESTION]Create a new design document in markdown outlining the plan to migrate all Python cloud functions to Genkit Go flows.[/PROMPT_SUGGESTION]
